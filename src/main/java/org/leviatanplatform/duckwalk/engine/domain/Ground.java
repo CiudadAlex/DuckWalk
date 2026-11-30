@@ -4,14 +4,17 @@ public class Ground {
 
     private final int[][] matrix;
 
-    private int positionRow;
-    private int positionCol;
+    private int currentRow;
+    private int currentCol;
+
+    private Direction currentDirection;
 
     public Ground(int matrixSize) {
 
         matrix = new int[matrixSize][matrixSize];
 
-        positionRow = matrixSize / 2;
-        positionCol = matrixSize / 2;
+        currentRow = matrixSize / 2;
+        currentCol = matrixSize / 2;
+        currentDirection = Direction.UP;
     }
 }
