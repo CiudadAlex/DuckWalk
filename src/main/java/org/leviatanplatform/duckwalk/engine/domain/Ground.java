@@ -3,18 +3,31 @@ package org.leviatanplatform.duckwalk.engine.domain;
 public class Ground {
 
     private final int[][] matrix;
+    private final int matrixSize;
+    private final int maxCellValue;
 
+    private CellValueToTurnMap cellValueToTurnMap;
     private int currentRow;
     private int currentCol;
 
     private Direction currentDirection;
 
-    public Ground(int matrixSize) {
+    public Ground(int matrixSize, int maxCellValue, CellValueToTurnMap cellValueToTurnMap) {
 
-        matrix = new int[matrixSize][matrixSize];
+        this.matrix = new int[matrixSize][matrixSize];
+        this.matrixSize = matrixSize;
+        this.maxCellValue = maxCellValue;
 
-        currentRow = matrixSize / 2;
-        currentCol = matrixSize / 2;
-        currentDirection = Direction.UP;
+        this.currentRow = matrixSize / 2;
+        this.currentCol = matrixSize / 2;
+        this.currentDirection = Direction.UP;
+
+        this.cellValueToTurnMap = cellValueToTurnMap;
+    }
+
+    public void move() {
+
+        int cellValue = this.matrix[currentRow][currentCol];
+        Turn turn = this.cellValueToTurnMap.getTurn(cellValue);
     }
 }
