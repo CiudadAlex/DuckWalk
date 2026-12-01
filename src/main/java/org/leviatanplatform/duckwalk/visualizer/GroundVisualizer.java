@@ -92,7 +92,19 @@ public class GroundVisualizer implements MovementListener {
             return Color.BLACK;
         }
 
-        return Color.WHITE;
+        int cellValueMinusOne = cellValue - 1;
+        int cellValueMinusOneMod7 = cellValueMinusOne % 7;
+
+        return switch (cellValueMinusOneMod7)  {
+            case 0 -> Color.WHITE;
+            case 1 -> Color.RED;
+            case 2 -> Color.GREEN;
+            case 3 -> Color.YELLOW;
+            case 4 -> Color.CYAN;
+            case 5 -> Color.PINK;
+            case 6 -> Color.ORANGE;
+            default -> throw new IllegalStateException("Unexpected value: " + cellValue);
+        };
     }
 
     public void startExploration() {
