@@ -47,6 +47,8 @@ public class Ground {
     public boolean move() {
 
         int cellValue = this.matrix[currentRow][currentCol];
+        this.matrix[currentRow][currentCol] = getNextCellValue(cellValue);
+
         Turn turn = this.cellValueToTurnMap.getTurn(cellValue);
 
         this.currentDirection = this.currentDirection.getTurnedDirection(turn);
@@ -58,8 +60,6 @@ public class Ground {
         if (!insideLimits) {
             return false;
         }
-
-        this.matrix[currentRow][currentCol] = getNextCellValue(cellValue);
 
         if (movementListener != null) {
             movementListener.movementDone();
