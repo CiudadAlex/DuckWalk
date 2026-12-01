@@ -69,7 +69,7 @@ public class GroundVisualizer implements MovementListener {
 
     public void innerPaintCanvas() {
 
-        frame.setTitle("Roomba simulator");
+        frame.setTitle("Duck Walk Simulator");
 
         int rows = ground.getMatrixSize();
         int columns = ground.getMatrixSize();
