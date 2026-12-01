@@ -14,11 +14,11 @@ public class Ground {
 
     private MovementListener movementListener;
 
-    public Ground(int matrixSize, int maxCellValue, CellValueToTurnMap cellValueToTurnMap) {
+    public Ground(int matrixSize, CellValueToTurnMap cellValueToTurnMap) {
 
         this.matrix = new int[matrixSize][matrixSize];
         this.matrixSize = matrixSize;
-        this.maxCellValue = maxCellValue;
+        this.maxCellValue = cellValueToTurnMap.getMaxCellValue();
 
         this.currentRow = matrixSize / 2;
         this.currentCol = matrixSize / 2;
