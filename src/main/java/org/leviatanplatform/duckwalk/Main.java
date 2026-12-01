@@ -12,9 +12,9 @@ public class Main {
     public static void main(String[] args) {
 
         int w = 1000;
-        int h = 800;
+        int h = 900;
         int pixelScale = 5;
-        int matrixSize = 20;
+        int matrixSize = 200;
         CellValueToTurnMap cellValueToTurnMap = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT);
 
         Ground ground = new Ground(matrixSize, cellValueToTurnMap);
@@ -22,6 +22,7 @@ public class Main {
         SwingUtilities.invokeLater(() -> {
             GroundVisualizer groundVisualizer = new GroundVisualizer(ground, w, h, pixelScale);
             groundVisualizer.show();
+            groundVisualizer.startExploration();
         });
     }
 }
