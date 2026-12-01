@@ -49,7 +49,9 @@ public class Ground {
         this.currentRow += currentDirection.getAddToRow();
         this.currentCol += currentDirection.getAddToCol();
 
-        if (currentRow >= 0 && currentCol >= 0 && currentRow < matrixSize && currentCol < matrixSize) {
+        boolean insideLimits = currentRow >= 0 && currentCol >= 0 && currentRow < matrixSize && currentCol < matrixSize;
+
+        if (!insideLimits) {
             return false;
         }
 
