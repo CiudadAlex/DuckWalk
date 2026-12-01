@@ -12,6 +12,8 @@ public class Ground {
 
     private Direction currentDirection;
 
+    private MovementListener movementListener;
+
     public Ground(int matrixSize, int maxCellValue, CellValueToTurnMap cellValueToTurnMap) {
 
         this.matrix = new int[matrixSize][matrixSize];
@@ -23,6 +25,10 @@ public class Ground {
         this.currentDirection = Direction.UP;
 
         this.cellValueToTurnMap = cellValueToTurnMap;
+    }
+
+    public void setMovementListener(MovementListener movementListener) {
+        this.movementListener = movementListener;
     }
 
     public void moveUntilEscapeGround() {
@@ -48,6 +54,10 @@ public class Ground {
         }
 
         this.matrix[currentRow][currentCol] = getNextCellValue(cellValue);
+
+        if (movementListener != null) {
+            movementListener.movementDone();
+        }
 
         return true;
     }
