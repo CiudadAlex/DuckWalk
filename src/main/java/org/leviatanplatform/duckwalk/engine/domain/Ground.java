@@ -65,4 +65,12 @@ public class Ground {
     private int getNextCellValue(int cellValue) {
         return (cellValue + 1) % (maxCellValue + 1);
     }
+
+    public int getMatrixSize() {
+        return matrixSize;
+    }
+
+    public int getCellValue(int row, int col) {
+        return this.matrix[row][col];
+    }
 }

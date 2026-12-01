@@ -48,23 +48,6 @@ public class GroundVisualizer implements MovementListener {
         refreshAll();
     }
 
-    public void moveRoomba(Movement movement) {
-        roomba.exploreMove(movement, false);
-        changePixelScaleIfNeeded();
-        refreshAll();
-    }
-
-    private void changePixelScaleIfNeeded() {
-        int rows = roomba.getChartRows();
-        int columns = roomba.getChartColumns();
-        int pixelScale = pixelCanvas.getPixelScale();
-
-        if (rows * pixelScale > h || columns * pixelScale > w) {
-            pixelCanvas.addToPixelScale(-1);
-            resetCanvas();
-        }
-    }
-
     private void refreshAll() {
         paintCanvas();
     }
@@ -88,8 +71,8 @@ public class GroundVisualizer implements MovementListener {
 
         frame.setTitle("Roomba simulator");
 
-        int rows = roomba.getChartRows();
-        int columns = roomba.getChartColumns();
+        int rows = ground.getMatrixSize();
+        int columns = ground.getMatrixSize();
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < columns; c++) {
@@ -102,35 +85,11 @@ public class GroundVisualizer implements MovementListener {
     }
 
     private Color getColor(int r, int c) {
-        CellInfo cellInfo = roomba.getChartCellInfo(r, c);
-        PositionInfo positionInfo = roomba.getChartPositionInfo();
 
-        int row = positionInfo.getRow();
-        int column = positionInfo.getColumn();
+        int cellValue = ground.getCellValue(r, c);
 
-        if (r == row && c == column) {
-            return Color.RED;
-        }
-
-        return getColor(cellInfo);
-    }
-
-    private Color getColor(CellInfo cellInfo) {
-
-        boolean stepped = cellInfo.isStepped();
-        boolean actuated = cellInfo.isActuated();
-        boolean wall = cellInfo.isWall();
-
-        if (wall) {
+        if (cellValue == 0) {
             return Color.BLACK;
-        }
-
-        if (stepped) {
-            return Color.GREEN;
-        }
-
-        if (actuated) {
-            return Color.CYAN;
         }
 
         return Color.WHITE;
@@ -155,7 +114,6 @@ public class GroundVisualizer implements MovementListener {
             throw new RuntimeException(e);
         }
 
-        changePixelScaleIfNeeded();
         refreshAll();
     }
 }
