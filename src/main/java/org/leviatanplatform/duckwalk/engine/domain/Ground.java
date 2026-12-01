@@ -34,10 +34,14 @@ public class Ground {
     public void moveUntilEscapeGround() {
 
         boolean stillInside = true;
+        int countMoves = 0;
 
         while (stillInside) {
             stillInside = move();
+            countMoves++;
         }
+
+        System.out.println("Finished in " + countMoves + " moves");
     }
 
     public boolean move() {

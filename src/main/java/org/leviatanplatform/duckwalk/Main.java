@@ -13,8 +13,8 @@ public class Main {
 
         int w = 1000;
         int h = 800;
-        int pixelScale = 15;
-        int matrixSize = 300;
+        int pixelScale = 5;
+        int matrixSize = 20;
         CellValueToTurnMap cellValueToTurnMap = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT);
 
         Ground ground = new Ground(matrixSize, cellValueToTurnMap);
