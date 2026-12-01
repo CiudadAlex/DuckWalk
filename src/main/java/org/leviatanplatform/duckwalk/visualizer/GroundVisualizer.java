@@ -109,7 +109,7 @@ public class GroundVisualizer implements MovementListener {
 
     public void startExploration() {
 
-        Thread thread = new Thread(() -> roomba.explore());
+        Thread thread = new Thread(() -> ground.moveUntilEscapeGround());
         thread.start();
     }
 
