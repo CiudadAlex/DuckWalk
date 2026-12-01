@@ -25,9 +25,34 @@ public class Ground {
         this.cellValueToTurnMap = cellValueToTurnMap;
     }
 
-    public void move() {
+    public void moveUntilEscapeGround() {
+
+        boolean stillInside = true;
+
+        while (stillInside) {
+            stillInside = move();
+        }
+    }
+
+    public boolean move() {
 
         int cellValue = this.matrix[currentRow][currentCol];
         Turn turn = this.cellValueToTurnMap.getTurn(cellValue);
+
+        this.currentDirection = this.currentDirection.getTurnedDirection(turn);
+        this.currentRow += currentDirection.getAddToRow();
+        this.currentCol += currentDirection.getAddToCol();
+
+        if (currentRow >= 0 && currentCol >= 0 && currentRow < matrixSize && currentCol < matrixSize) {
+            return false;
+        }
+
+        this.matrix[currentRow][currentCol] = getNextCellValue(cellValue);
+
+        return true;
+    }
+
+    private int getNextCellValue(int cellValue) {
+        return (cellValue + 1) % (maxCellValue + 1);
     }
 }

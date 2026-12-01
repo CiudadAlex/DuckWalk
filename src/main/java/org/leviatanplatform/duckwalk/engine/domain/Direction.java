@@ -23,7 +23,7 @@ public enum Direction {
         return addToCol;
     }
 
-    private Direction getTurnedDirection(Turn turn) {
+    public Direction getTurnedDirection(Turn turn) {
         return switch (turn)  {
             case LEFT -> turnLeft();
             case RIGHT -> turnRight();
