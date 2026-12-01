@@ -12,7 +12,7 @@ public class GroundVisualizer implements MovementListener {
     private Ground ground;
     private final int w;
     private final int h;
-    private int millisWaitBetweenMovements = 500;
+    private int millisWaitBetweenMovements = 50;
     private JFrame frame;
 
     public GroundVisualizer(Ground ground, int w, int h, int pixelScale) {
@@ -89,7 +89,7 @@ public class GroundVisualizer implements MovementListener {
         int cellValue = ground.getCellValue(r, c);
 
         if (cellValue == 0) {
-            return Color.BLACK;
+            return Color.DARK_GRAY;
         }
 
         int cellValueMinusOne = cellValue - 1;

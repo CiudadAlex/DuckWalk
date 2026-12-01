@@ -11,10 +11,10 @@ public class Main {
 
     public static void main(String[] args) {
 
-        int w = 1000;
-        int h = 900;
+        int w = 1200;
+        int h = 950;
         int pixelScale = 5;
-        int matrixSize = 200;
+        int matrixSize = 180;
         CellValueToTurnMap cellValueToTurnMap = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT);
 
         Ground ground = new Ground(matrixSize, cellValueToTurnMap);
