@@ -11,11 +11,19 @@ public class Main {
 
     public static void main(String[] args) {
 
+        CellValueToTurnMap cellValueToTurnMap2 = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT);
+        CellValueToTurnMap cellValueToTurnMap3 = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT, Turn.LEFT);
+        CellValueToTurnMap cellValueToTurnMap4 = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT, Turn.LEFT, Turn.LEFT);
+
+        execute(cellValueToTurnMap2);
+    }
+
+    private static void execute(CellValueToTurnMap cellValueToTurnMap) {
+
         int w = 1200;
         int h = 950;
         int pixelScale = 3;
         int matrixSize = 300;
-        CellValueToTurnMap cellValueToTurnMap = new CellValueToTurnMap(Turn.LEFT, Turn.RIGHT);
 
         Ground ground = new Ground(matrixSize, cellValueToTurnMap);
 
