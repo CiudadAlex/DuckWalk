@@ -12,7 +12,7 @@ public class GroundVisualizer implements MovementListener {
     private Ground ground;
     private final int w;
     private final int h;
-    private int millisWaitBetweenMovements = 50;
+    private int millisWaitBetweenMovements = 10;
     private JFrame frame;
 
     public GroundVisualizer(Ground ground, int w, int h, int pixelScale) {
